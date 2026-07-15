@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>eat repeat</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <nav>
+    <div style="flex:1"><a href="/">Home</a> <a href="/favorites">Favorites</a> <a href="/cart">Cart</a> <a href="/orders">Orders</a></div>
+    <div>
+      {% if session.user_name %}
+        <span class="small">Hello, {{ session.user_name }}</span>
+        <a href="/logout" class="btn btn-ghost">Logout</a>
+         <form action="/search" method="GET" class="search-box">
+    <input type="text" name="q" placeholder="Search restaurants or dishes..." required>
+    <button type="submit">Search</button>
+      {% else %}
+        <a href="/login" class="btn btn-ghost">Login</a>
+        <a href="/signup" class="btn btn-ghost">Signup</a>
+      {% endif %}
+    </div>
+     
+</form>
+  </nav>
+ 
+  <div class="container">
+    {% block content %}{% endblock %}
+  </div>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>

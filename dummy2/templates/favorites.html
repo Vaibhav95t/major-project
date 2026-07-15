@@ -1,0 +1,14 @@
+{% extends 'layout.html' %}
+{% block content %}
+<h2>Your Favorites</h2>
+<div class="grid">
+  {% for r in restaurants %}
+  <div class="card">
+    <img src="/static/{{ r.image }}">
+    <h3>{{ r.name }}</h3>
+    <p class="small">{{ r.cuisine }} • ⭐ {{ r.rating }}</p>
+    <a href="/restaurant/{{ r.id }}" class="btn btn-primary">View</a>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

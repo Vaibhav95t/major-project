@@ -1,0 +1,26 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class="card">
+  <img src="/static/{{ res.image }}" alt="{{ res.name }}">
+  <h2>{{ res.name }}</h2>
+  <p class="small">{{ res.cuisine }} • ⭐ {{ res.rating }}</p>
+  <p>{{ res.description }}</p>
+  <h3>Menu</h3>
+  <table>
+    <tr><th>Item</th><th>Price</th><th></th></tr>
+    {% for m in menu %}
+    <tr>
+      <td>{{ m.name }}</td>
+      <td>₹{{ m.price }}</td>
+      <td>
+        <form method="post" action="/cart/add">
+          <input type="hidden" name="menu_id" value="{{ m.id }}">
+          <input class="form-field" type="number" name="qty" value="1" min="1" style="width:70px;display:inline-block">
+          <button class="btn btn-primary">Add to cart</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

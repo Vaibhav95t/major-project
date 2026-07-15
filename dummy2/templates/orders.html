@@ -1,0 +1,25 @@
+{% extends 'layout.html' %}
+{% block content %}
+<h2>Your Orders</h2>
+{% if orders %}
+  {% for o in orders %}
+    <div class="card" style="margin-bottom:12px">
+      <strong>Order #{{ o.order.id }}</strong> • {{ o.order.created_at }} • Total: ₹{{ o.order.total }}
+      <div class="cart-items">
+        <table>
+          <tr><th>Item</th><th>Qty</th><th>Price</th></tr>
+          {% for it in o.items %}
+          <tr>
+            <td>{{ it.name }}</td>
+            <td>{{ it.quantity }}</td>
+            <td>₹{{ it.price }}</td>
+          </tr>
+          {% endfor %}
+        </table>
+      </div>
+    </div>
+  {% endfor %}
+{% else %}
+  <p>No orders yet.</p>
+{% endif %}
+{% endblock %}

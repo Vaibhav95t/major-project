@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Your Orders</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .order-card {
+            background: #fff;
+            padding: 20px;
+            margin: 20px auto;
+            width: 70%;
+            border-radius: 10px;
+            box-shadow: 0px 0px 12px rgba(0,0,0,0.1);
+        }
+
+        .order-header {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .item-row {
+            border-top: 1px solid #ddd;
+            padding: 10px 0;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .item-row span {
+            font-size: 16px;
+        }
+
+        .total-box {
+            margin-top: 10px;
+            text-align: right;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .no-orders {
+            text-align: center;
+            font-size: 20px;
+            padding: 40px;
+            color: #666;
+        }
+
+        .back-btn {
+            display: block;
+            width: 200px;
+            margin: 20px auto;
+            padding: 12px;
+            text-align: center;
+            background: #ff4d4d;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        .back-btn:hover {
+            background: #e63636;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Your Orders</h1>
+
+    {% if orders|length == 0 %}
+        <div class="no-orders">You have not placed any orders yet.</div>
+    {% endif %}
+
+    {% set current_order_id = None %}
+    {% set total = 0 %}
+
+    {% for row in orders %}
+        {% if current_order_id != row.id %}
+            {% if current_order_id is not none %}
+                <div class="total-box">Total: ₹{{ total }}</div>
+            </div>
+            {% endif %}
+
+            <div class="order-card">
+                <div class="order-header">
+                    Order #{{ row.id }} — {{ row.created_at }} <br>
+                    Restaurant: {{ row.restaurant_name }}
+                </div>
+
+            {% set current_order_id = row.id %}
+            {% set total = 0 %}
+        {% endif %}
+
+        <div class="item-row">
+            <span>{{ row.item_name }}</span>
+            <span>₹{{ row.price }}</span>
+        </div>
+
+        {% set total = total + row.price %}
+
+        {% if loop.last %}
+            <div class="total-box">Total: ₹{{ total }}</div>
+        </div>
+        {% endif %}
+
+    {% endfor %}
+
+    <a href="/" class="back-btn">Go Back</a>
+
+</body>
+</html>

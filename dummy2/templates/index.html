@@ -1,0 +1,20 @@
+{% extends 'layout.html' %}
+{% block content %}
+<h2>Restaurants</h2>
+<div class="grid">
+  {% for r in restaurants %}
+  <div class="card">
+    <img src="/static/{{ r.image }}" alt="{{ r.name }}">
+    <h3>{{ r.name }}</h3>
+    <p class="small">{{ r.cuisine }} • ⭐ {{ r.rating }}</p>
+    <p>{{ r.description }}</p>
+    <div style="margin-top:8px">
+      <a href="/restaurant/{{ r.id }}" class="btn btn-primary">View</a>
+      <form style="display:inline" method="post" action="/favorite/{{ r.id }}">
+        <button class="btn btn-ghost">❤ Favorite</button>
+      </form>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

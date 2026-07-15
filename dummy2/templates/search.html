@@ -1,0 +1,35 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<h2>Search Results for "{{ query }}"</h2>
+
+<hr>
+
+<h3>Restaurants</h3>
+{% if restaurant_results %}
+    {% for r in restaurant_results %}
+        <div class="result-card">
+            <h4>{{ r['name'] }} ({{ r['cuisine'] }})</h4>
+            <p>Rating: {{ r['rating'] }}</p>
+            <a href="/restaurant/{{ r['id'] }}">View Menu</a>
+        </div>
+    {% endfor %}
+{% else %}
+    <p>No restaurants found.</p>
+{% endif %}
+
+<hr><h3>Dishes</h3>
+
+{% if menu_results %}
+    {% for m in menu_results %}
+        <div class="result-card">
+            <h4>{{ m['name'] }} — ₹{{ m['price'] }}</h4>
+            <p>Restaurant: {{ m['restaurant_name'] }}</p>
+            <a href="/restaurant/{{ m['restaurant_id'] }}">View Restaurant</a>
+        </div>
+    {% endfor %}
+{% else %}
+    <p>No dishes found.</p>
+{% endif %}
+
+{% endblock %}

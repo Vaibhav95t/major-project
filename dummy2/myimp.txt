@@ -1,0 +1,12 @@
+@app.route('/orders')
+def orders():
+    if 'user_id' not in session:
+        return redirect(url_for('login'))
+    uid = session['user_id']
+    orders = query_db('SELECT * FROM orders WHERE user_id=? ORDER BY created_at DESC', (uid,))
+    # fetch items for each order
+    detailed = []
+    for o in orders:
+        items = query_db('SELECT oi.quantity, oi.price, mi.name FROM order_items oi JOIN menu_items mi ON oi.menu_item_id = mi.id WHERE oi.order_id=?', (o['id'],))
+        detailed.append({'order': o, 'items': items})
+    return render_template('orders.html', orders=detailed)
